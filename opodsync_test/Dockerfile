@@ -13,7 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /var/www/html
 
-ARG OPODSYNC_URL="https://fossil.kd2.org/opodsync/tarball/opodsync.tar.gz"
+# Pin the official GitHub mirror to a specific upstream commit.
+# Update this commit deliberately when upgrading oPodSync.
+ARG OPODSYNC_URL="https://codeload.github.com/kd2org/opodsync/tar.gz/00c5e8b2dcb8a8e278fbd115f7a94535789f11ea"
 ARG OPODSYNC_SHA256=""
 
 RUN set -eux; \
