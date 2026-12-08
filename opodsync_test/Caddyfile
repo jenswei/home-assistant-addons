@@ -6,6 +6,12 @@
 :8080 {
     root * /var/www/html
 
+    # Log HTTP requests including status codes to the app log.
+    log {
+        output stdout
+        format console
+    }
+
     # Never expose persistent data or internal application files.
     # The data directory is a symlink to Home Assistant's addon_config.
     route {
