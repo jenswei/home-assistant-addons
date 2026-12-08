@@ -25,8 +25,8 @@
         # oPodSync routes requests through index.php and reads the original
         # request URI for API routing. Do not redirect clients to index.php.
         handle {
-            rewrite * /index.php
             php_server {
+                try_files /index.php
                 file_server off
             }
         }
