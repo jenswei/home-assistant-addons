@@ -9,6 +9,11 @@ if [ "${ENABLE_SUBSCRIPTIONS:-false}" = "true" ]; then
     ENABLE_SUBSCRIPTIONS_VALUE=true
 fi
 
+echo "[opodsync] starting"
+echo "[opodsync] data dir: /config/opodsync"
+echo "[opodsync] subscriptions enabled: ${ENABLE_SUBSCRIPTIONS_VALUE}"
+echo "[opodsync] generating config.local.php"
+
 cat > /config/opodsync/config.local.php <<PHP
 <?php
 namespace OPodSync;
