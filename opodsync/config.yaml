@@ -1,9 +1,9 @@
 name: oPODSync
-version: "0.9.8alpha"
+version: "0.9.8"
 slug: opodsync
 description: GPodder compatible sync server for podcasts
 startup: application
-boot: auto
+boot: manual
 url: "https://fossil.kd2.org/opodsync"
 arch:
   - amd64
@@ -17,6 +17,8 @@ ports_description:
   "8080/tcp": "Web UI"
 map:
   - addon_config:rw
-schema: {}
-options: {}
+schema:
+  enable_subscriptions: bool
+options:
+  enable_subscriptions: false
 init: false
