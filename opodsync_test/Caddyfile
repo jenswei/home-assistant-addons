@@ -30,11 +30,18 @@
 
         # oPodSync routes requests through index.php and reads the original
         # request URI for API routing. Do not redirect clients to index.php.
+        # Execute existing PHP files directly. Only fall back to index.php
+        # when the requested path does not exist.
+        @existingPhp {
+            file *.php
+        }
+        handle @existingPhp {
+            php_server
+        }
+
         handle {
-            php_server {
-                try_files /index.php
-                file_server off
-            }
+            try_files {path} {path}/ /index.php
+            php_server
         }
     }
 }
