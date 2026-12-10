@@ -1,5 +1,5 @@
 name: oPODSync Test (FrankenPHP)
-version: "0.9.8alpha-test5"
+version: "0.9.8alpha-test6"
 slug: opodsync_test
 description: Isolated FrankenPHP test instance of oPodSync
 startup: application

@@ -6,10 +6,10 @@
 :8080 {
     root * /var/www/html
 
-    # Log HTTP requests including status codes to the app log.
+    # Compact access log suitable for Home Assistant logs.
     log {
         output stdout
-        format console
+        format single_field "{request>method} {request>uri} -> {status} ({duration}s)"
     }
 
     # Never expose persistent data or internal application files.
