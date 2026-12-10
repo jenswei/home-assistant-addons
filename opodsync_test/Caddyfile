@@ -6,10 +6,10 @@
 :8080 {
     root * /var/www/html
 
-    # Compact access log suitable for Home Assistant logs.
+    # Apache-style access log, much more compact in Home Assistant.
     log {
         output stdout
-        format single_field "{request>method} {request>uri} -> {status} ({duration}s)"
+        format common_log
     }
 
     # Never expose persistent data or internal application files.
