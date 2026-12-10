@@ -1,5 +1,5 @@
 name: oPODSync Test (FrankenPHP)
-version: "0.9.8alpha-test4"
+version: "0.9.8alpha-test5"
 slug: opodsync_test
 description: Isolated FrankenPHP test instance of oPodSync
 startup: application
@@ -16,6 +16,8 @@ ports_description:
   "8080/tcp": "Test Web UI"
 map:
   - addon_config:rw
-schema: {}
-options: {}
+schema:
+  enable_subscriptions: bool
+options:
+  enable_subscriptions: false
 init: false
