@@ -55,5 +55,8 @@ RUN chmod 0755 /usr/local/bin/opodsync-start && \
     mkdir -p /tmp/caddy-config /tmp/caddy-data && \
     chown -R www-data:www-data /tmp/caddy-config /tmp/caddy-data
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8080/ >/dev/null || exit 1
+
 EXPOSE 8080
 CMD ["/usr/local/bin/opodsync-start"]
