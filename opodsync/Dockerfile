@@ -13,10 +13,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /var/www/html
 
-# Pin the official GitHub mirror to a specific upstream commit.
+# Pin the official GitHub mirror to a specific version tag.
 # Update this commit deliberately when upgrading oPodSync.
-ARG OPODSYNC_URL="https://codeload.github.com/kd2org/opodsync/tar.gz/00c5e8b2dcb8a8e278fbd115f7a94535789f11ea"
-ARG OPODSYNC_SHA256=""
+ARG OPODSYNC_VERSION="0.6.0"
+ARG OPODSYNC_URL="https://codeload.github.com/kd2org/opodsync/tar.gz/refs/tags/${OPODSYNC_VERSION}"
+ARG OPODSYNC_SHA256="646b9a78cbddd973dd172644992b09ac3691656541ae440075c86ac53cb84b4d"
 
 RUN set -eux; \
     curl -fsSL "$OPODSYNC_URL" -o /tmp/opodsync.tar.gz; \

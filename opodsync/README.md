@@ -4,6 +4,12 @@ oPODSync is a self-hosted, GPodder-compatible podcast synchronization server pac
 
 This add-on allows podcast clients supporting the GPodder Sync API to synchronize subscriptions, episode states and listening progress through your own Home Assistant environment.
 
+## Upstream Version
+
+This add-on currently packages oPODSync version 0.6.0 from the official upstream project.
+
+The upstream version is intentionally pinned to a specific release to ensure predictable upgrades.
+
 ## Features
 
 - GPodder-compatible synchronization server
