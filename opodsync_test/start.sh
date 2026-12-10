@@ -5,7 +5,10 @@ set -eu
 mkdir -p /config/opodsync/sessions /config/opodsync/cache
 
 ENABLE_SUBSCRIPTIONS_VALUE=false
-if [ "${ENABLE_SUBSCRIPTIONS:-false}" = "true" ]; then
+
+# Home Assistant stores addon options in /data/options.json.
+# Do not rely on environment variables in a custom FrankenPHP image.
+if [ -f /data/options.json ] && grep -q '"enable_subscriptions"[[:space:]]*:[[:space:]]*true' /data/options.json; then
     ENABLE_SUBSCRIPTIONS_VALUE=true
 fi
 
