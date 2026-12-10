@@ -1,0 +1,42 @@
+{
+    auto_https off
+    admin off
+}
+
+:8080 {
+    root * /var/www/html
+
+
+    # Never expose persistent data or internal application files.
+    # The data directory is a symlink to Home Assistant's addon_config.
+    route {
+        @private path_regexp private (?i)^/(?:data|inc|vendor|\.git)(?:/|$)
+        respond @private 404
+
+        @hidden path_regexp hidden (^|/)\.[^/]+
+        respond @hidden 404
+
+        # Serve only simple static asset paths. In particular, never serve
+        # arbitrary PHP, SQLite, configuration, or backup files.
+        @assets path_regexp assets ^/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:css|js|png|jpe?g|gif|svg|ico|webp|woff2?|ttf)$
+        handle @assets {
+            file_server
+        }
+
+        # oPodSync routes requests through index.php and reads the original
+        # request URI for API routing. Do not redirect clients to index.php.
+        # Execute existing PHP files directly. Only fall back to index.php
+        # when the requested path does not exist.
+        @existingPhp {
+            file *.php
+        }
+        handle @existingPhp {
+            php_server
+        }
+
+        handle {
+            try_files {path} {path}/ /index.php
+            php_server
+        }
+    }
+}
