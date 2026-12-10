@@ -6,11 +6,6 @@
 :8080 {
     root * /var/www/html
 
-    # Apache-style access log, much more compact in Home Assistant.
-    log {
-        output stdout
-        format common_log
-    }
 
     # Never expose persistent data or internal application files.
     # The data directory is a symlink to Home Assistant's addon_config.
