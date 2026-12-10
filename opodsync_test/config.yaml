@@ -2,7 +2,7 @@ name: oPODSync Test (FrankenPHP)
 version: "0.9.8alpha-test9"
 slug: opodsync_test
 description: Isolated FrankenPHP test instance of oPodSync
-startup: application
+startup: services
 boot: manual
 url: "https://fossil.kd2.org/opodsync"
 arch:
